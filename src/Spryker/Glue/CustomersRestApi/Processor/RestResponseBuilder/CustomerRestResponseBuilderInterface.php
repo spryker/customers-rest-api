@@ -33,4 +33,6 @@ interface CustomerRestResponseBuilderInterface
     public function createCustomerConfirmationCodeMissingErrorResponse(): RestResponseInterface;
 
     public function createEmailNotSentErrorResponse(): RestResponseInterface;
+
+    public function createPasswordResetRequestLimitExceededErrorResponse(): RestResponseInterface;
 }

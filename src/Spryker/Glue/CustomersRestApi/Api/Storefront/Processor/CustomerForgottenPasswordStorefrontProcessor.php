@@ -9,6 +9,7 @@ declare(strict_types=1);
 
 namespace Spryker\Glue\CustomersRestApi\Api\Storefront\Processor;
 
+use Generated\Shared\Transfer\CustomerResponseTransfer;
 use Generated\Shared\Transfer\CustomerTransfer;
 use Spryker\ApiPlatform\State\Processor\AbstractStorefrontProcessor;
 use Spryker\Client\Customer\CustomerClientInterface;
@@ -30,6 +31,10 @@ class CustomerForgottenPasswordStorefrontProcessor extends AbstractStorefrontPro
 
         $customerResponseTransfer = $this->customerClient->sendPasswordRestoreMail($customerTransfer);
 
+        if ($this->isPasswordResetRequestLimitReached($customerResponseTransfer)) {
+            throw $this->customersExceptionFactory->createPasswordResetRequestLimitExceededException();
+        }
+
         if (!$customerResponseTransfer->getIsSuccess()) {
             throw $this->customersExceptionFactory->createExceptionFromCustomerResponse(
                 $customerResponseTransfer,
@@ -39,5 +44,16 @@ class CustomerForgottenPasswordStorefrontProcessor extends AbstractStorefrontPro
         }
 
         return null;
+    }
+
+    protected function isPasswordResetRequestLimitReached(CustomerResponseTransfer $customerResponseTransfer): bool
+    {
+        foreach ($customerResponseTransfer->getErrors() as $customerErrorTransfer) {
+            if ($customerErrorTransfer->getMessage() === CustomersRestApiConfig::ERROR_CUSTOMER_PASSWORD_RESET_REQUEST_LIMIT_REACHED) {
+                return true;
+            }
+        }
+
+        return false;
     }
 }

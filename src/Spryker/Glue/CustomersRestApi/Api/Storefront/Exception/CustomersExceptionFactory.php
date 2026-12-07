@@ -97,6 +97,15 @@ class CustomersExceptionFactory
         );
     }
 
+    public function createPasswordResetRequestLimitExceededException(): GlueApiException
+    {
+        return new GlueApiException(
+            Response::HTTP_TOO_MANY_REQUESTS,
+            CustomersRestApiConfig::RESPONSE_CODE_CUSTOMER_PASSWORD_RESET_REQUEST_LIMIT_EXCEEDED,
+            CustomersRestApiConfig::RESPONSE_MESSAGE_CUSTOMER_PASSWORD_RESET_REQUEST_LIMIT_EXCEEDED,
+        );
+    }
+
     public function createInvalidPasswordException(): GlueApiException
     {
         return new GlueApiException(

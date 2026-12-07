@@ -111,6 +111,16 @@ class CustomerRestResponseBuilder implements CustomerRestResponseBuilderInterfac
         return $this->restResourceBuilder->createRestResponse()->addError($restErrorMessageTransfer);
     }
 
+    public function createPasswordResetRequestLimitExceededErrorResponse(): RestResponseInterface
+    {
+        $restErrorMessageTransfer = (new RestErrorMessageTransfer())
+            ->setCode(CustomersRestApiConfig::RESPONSE_CODE_CUSTOMER_PASSWORD_RESET_REQUEST_LIMIT_EXCEEDED)
+            ->setStatus(Response::HTTP_TOO_MANY_REQUESTS)
+            ->setDetail(CustomersRestApiConfig::RESPONSE_MESSAGE_CUSTOMER_PASSWORD_RESET_REQUEST_LIMIT_EXCEEDED);
+
+        return $this->restResourceBuilder->createRestResponse()->addError($restErrorMessageTransfer);
+    }
+
     /**
      * @param \ArrayObject<int, \Generated\Shared\Transfer\CustomerErrorTransfer> $customerErrorTransfers
      * @param \Spryker\Glue\GlueApplication\Rest\JsonApi\RestResponseInterface $restResponse
