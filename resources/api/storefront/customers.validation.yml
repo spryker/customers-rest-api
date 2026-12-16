@@ -17,11 +17,15 @@ post:
         - NotBlank: ~
         - Length:
               max: 100
+        - Regex:
+              pattern: '/^[^:\/<>]+$/'
 
     lastName:
         - NotBlank: ~
         - Length:
               max: 100
+        - Regex:
+              pattern: '/^[^:\/<>]+$/'
 
     password:
         - NotBlank: ~
@@ -61,6 +65,8 @@ patch:
                   - NotBlank: ~
                   - Length:
                         max: 100
+                  - Regex:
+                        pattern: '/^[^:\/<>]+$/'
 
     lastName:
         - Optional:
@@ -68,6 +74,8 @@ patch:
                   - NotBlank: ~
                   - Length:
                         max: 100
+                  - Regex:
+                        pattern: '/^[^:\/<>]+$/'
 
     gender:
         - Optional:
